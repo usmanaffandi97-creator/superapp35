@@ -16,6 +16,12 @@
   <link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png">
   <link rel="icon" type="image/svg+xml" href="icons/icon.svg">
   
+  <!-- Preconnect CDN & Backend untuk Percepatan Muat Awal -->
+  <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="preconnect" href="https://script.google.com" crossorigin>
+
   <!-- Konfigurasi Global & Backend Google Apps Script -->
   <script src="config.js"></script>
 
@@ -63,12 +69,12 @@
     };
   </script>
   <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Red+Hat+Mono:wght@500&display=swap" rel="stylesheet">
-  <!-- Lucide Icons -->
-  <script src="https://unpkg.com/lucide@latest"></script>
-  <!-- SweetAlert2 -->
-  <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
-  <!-- Html5-Qrcode untuk Scan QR Kartu Pelajar -->
-  <script src="https://unpkg.com/html5-qrcode"></script>
+  <!-- Lucide Icons (Pinned CDN jsDelivr) -->
+  <script src="https://cdn.jsdelivr.net/npm/lucide@0.468.0/dist/umd/lucide.min.js"></script>
+  <!-- SweetAlert2 (Pinned CDN jsDelivr) -->
+  <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11.14.5/dist/sweetalert2.all.min.js"></script>
+  <!-- Html5-Qrcode untuk Scan QR Kartu Pelajar (Pinned CDN jsDelivr) -->
+  <script src="https://cdn.jsdelivr.net/npm/html5-qrcode@2.3.8/html5-qrcode.min.js"></script>
   <script>
     // Inisialisasi Tema Light / Dark Mode Sebelum Render (Tanpa Flash)
     (function initAkademikaTheme() {
