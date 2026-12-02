@@ -1,5 +1,5 @@
 // Service Worker — Super App Sekolah Terpadu (Ultra-Resilient & Instant Launch)
-const CACHE_NAME = 'superapp-sekolah-v7';
+const CACHE_NAME = 'superapp-sekolah-v8';
 const STATIC_ASSETS = [
   '/',
   '/index.html',
@@ -20,9 +20,10 @@ const STATIC_ASSETS = [
   '/js/views/admin.js',
   '/js/views/router.js',
   '/js/app.js',
-  '/icons/icon-192.png',
-  '/icons/icon-512.png',
-  '/icons/icon-maskable.png'
+  '/icons/icon.svg?v=2',
+  '/icons/icon-192.png?v=2',
+  '/icons/icon-512.png?v=2',
+  '/icons/icon-maskable.png?v=2'
 ];
 
 self.addEventListener('install', (event) => {
@@ -150,7 +151,7 @@ self.addEventListener('notificationclick', (event) => {
 self.addEventListener('push', (event) => {
   let title = 'Super App Sekolah Terpadu';
   let body = 'Ada pengumuman atau pengingat presensi baru dari sekolah.';
-  let icon = '/icons/icon-192.png';
+  let icon = '/icons/icon-192.png?v=2';
   let data = {};
 
   if (event.data) {
@@ -168,7 +169,7 @@ self.addEventListener('push', (event) => {
   const options = {
     body: body,
     icon: icon,
-    badge: '/icons/icon-192.png',
+    badge: '/icons/icon-192.png?v=2',
     vibrate: [200, 100, 200],
     data: data,
     tag: 'sekolah-push-notification',

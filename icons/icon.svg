@@ -1,15 +1,32 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512">
   <defs>
-    <linearGradient id="gradPortal" x1="0%" y1="0%" x2="100%" y2="100%">
-      <stop offset="0%" stop-color="#4f46e5"/>
-      <stop offset="100%" stop-color="#2563eb"/>
+    <linearGradient id="bgGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#00288E"/>
+      <stop offset="55%" stop-color="#1E40AF"/>
+      <stop offset="100%" stop-color="#2563EB"/>
+    </linearGradient>
+    <linearGradient id="ribbonLight" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FFFFFF"/>
+      <stop offset="100%" stop-color="#E0E7FF"/>
+    </linearGradient>
+    <linearGradient id="sparkGold" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FDE047"/>
+      <stop offset="100%" stop-color="#F59E0B"/>
     </linearGradient>
   </defs>
-  <rect width="512" height="512" rx="110" fill="url(#gradPortal)"/>
-  <circle cx="256" cy="256" r="210" fill="none" stroke="rgba(255,255,255,0.18)" stroke-width="8"/>
-  <g fill="#ffffff" transform="translate(106, 116) scale(12.5)">
-    <path d="M4 4h4v4H4zm6 0h4v4h-4zm6 0h4v4h-4zM4 10h4v4H4zm6 0h4v4h-4zm6 0h4v4h-4zM4 16h4v4H4zm6 0h4v4h-4zm6 0h4v4h-4z"/>
+
+  <!-- Latar Utama -->
+  <rect width="512" height="512" rx="112" fill="url(#bgGrad)"/>
+  <!-- Ring Halus Kedalaman -->
+  <rect x="20" y="20" width="472" height="472" rx="96" fill="none" stroke="rgba(255,255,255,0.14)" stroke-width="4"/>
+
+  <!-- Monogram Geometris "S" -->
+  <g transform="translate(256, 264)">
+    <path d="M 76 -128 H -32 C -76 -128 -104 -100 -104 -60 C -104 -20 -76 6 -32 6 H 28 C 44 6 52 14 52 26 C 52 38 44 46 28 46 H -92 V 104 H 32 C 80 104 108 74 108 32 C 108 -10 80 -36 32 -36 H -28 C -42 -36 -48 -44 -48 -56 C -48 -68 -42 -76 -28 -76 H 76 Z"
+          fill="url(#ribbonLight)"/>
   </g>
-  <text x="256" y="380" font-family="'Plus Jakarta Sans', Arial, sans-serif" font-size="44" font-weight="800" fill="#ffffff" text-anchor="middle" letter-spacing="4">PORTAL</text>
-  <text x="256" y="425" font-family="'Plus Jakarta Sans', Arial, sans-serif" font-size="22" font-weight="600" fill="#c7d2fe" text-anchor="middle" letter-spacing="2">SEKOLAH TERPADU</text>
+
+  <!-- Aksen Bintang Prestasi (SuperApp Spark) -->
+  <path d="M 388 92 L 398 118 L 424 128 L 398 138 L 388 164 L 378 138 L 352 128 L 378 118 Z"
+        fill="url(#sparkGold)"/>
 </svg>
