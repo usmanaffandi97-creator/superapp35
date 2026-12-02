@@ -10094,6 +10094,33 @@ function renderBadgeStatusBk(statusBK) {
       safeCreateIcons();
     }
 
+    function getExpectedPinSiswa(s) {
+      if (!s) return '';
+      const defaultPin = String(s.nisn || '').slice(-4);
+      const dbPin = (s.pin !== undefined && s.pin !== null && String(s.pin).trim()) ? String(s.pin).trim() : '';
+      const customPin = localStorage.getItem('custom_pin_siswa_' + s.nisn);
+      if (dbPin && dbPin !== defaultPin) {
+        if (customPin !== dbPin) {
+          try { localStorage.setItem('custom_pin_siswa_' + s.nisn, dbPin); } catch (e) {}
+        }
+        return dbPin;
+      }
+      return customPin || dbPin || defaultPin;
+    }
+
+    function getExpectedPinGuru(g) {
+      if (!g) return '1234';
+      const dbPin = (g.pin !== undefined && g.pin !== null && String(g.pin).trim()) ? String(g.pin).trim() : '';
+      const customPin = localStorage.getItem('custom_pin_guru_' + g.nip);
+      if (dbPin && dbPin !== '1234') {
+        if (customPin !== dbPin) {
+          try { localStorage.setItem('custom_pin_guru_' + g.nip, dbPin); } catch (e) {}
+        }
+        return dbPin;
+      }
+      return customPin || dbPin || '1234';
+    }
+
     async function handleLoginUnified(e) {
       if (e) e.preventDefault();
       const rawId = (document.getElementById('inputLoginUnifiedId')?.value || '').trim();
@@ -10163,10 +10190,8 @@ function renderBadgeStatusBk(statusBK) {
       // 3. LEVEL SISWA
       let s = (masterSiswa || []).find(item => isSameNisn(item.nisn, rawId) || String(item.nis || '').trim() === rawId);
       if (s) {
-        const defaultPin = String(s.nisn).slice(-4);
-        const customPin = localStorage.getItem('custom_pin_siswa_' + s.nisn);
-        const expectedPin = customPin || s.pin || defaultPin;
-        if (rawPin && rawPin !== expectedPin && rawPin !== '1234' && rawPin !== defaultPin) {
+        const expectedPin = getExpectedPinSiswa(s);
+        if (!rawPin || rawPin !== expectedPin) {
           Swal.fire('PIN Siswa Salah', 'PIN siswa tidak cocok. Default PIN adalah 4 digit terakhir NISN Anda.', 'error');
           return;
         }
@@ -10227,9 +10252,8 @@ function renderBadgeStatusBk(statusBK) {
           return;
         }
 
-        const customPinGuru = localStorage.getItem('custom_pin_guru_' + g.nip);
-        const expectedGuruPin = customPinGuru || g.pin || '1234';
-        if (rawPin && rawPin !== expectedGuruPin && rawPin !== expectedAdminPin && rawPin !== '1234' && rawPin !== '123456') {
+        const expectedGuruPin = getExpectedPinGuru(g);
+        if (!rawPin || (rawPin !== expectedGuruPin && rawPin !== expectedAdminPin)) {
           Swal.fire('PIN Salah', 'PIN guru/pelatih tidak cocok. Default PIN: 1234.', 'error');
           return;
         }
@@ -10294,10 +10318,8 @@ function renderBadgeStatusBk(statusBK) {
         return;
       }
 
-      const defaultPin = String(s.nisn).slice(-4);
-      const customPin = localStorage.getItem('custom_pin_siswa_' + s.nisn);
-      const expectedPin = customPin || s.pin || defaultPin;
-      if (pin && pin !== expectedPin) {
+      const expectedPin = getExpectedPinSiswa(s);
+      if (!pin || pin !== expectedPin) {
         Swal.fire('PIN Salah', 'PIN siswa tidak cocok. Default PIN adalah 4 digit terakhir NISN Anda.', 'error');
         return;
       }
@@ -10394,9 +10416,8 @@ function renderBadgeStatusBk(statusBK) {
         return;
       }
 
-      const customPinGuru = localStorage.getItem('custom_pin_guru_' + g.nip);
-      const expectedGuruPin = customPinGuru || g.pin || '1234';
-      if (pin && pin !== expectedGuruPin && pin !== expectedAdminPin && pin !== '1234' && pin !== '123456') {
+      const expectedGuruPin = getExpectedPinGuru(g);
+      if (!pin || (pin !== expectedGuruPin && pin !== expectedAdminPin)) {
         Swal.fire('PIN Salah', 'PIN guru/pelatih tidak cocok. Default PIN: 1234.', 'error');
         return;
       }
@@ -10602,9 +10623,7 @@ function renderBadgeStatusBk(statusBK) {
       const confPin = confPinInput ? confPinInput.value.trim() : '';
 
       const s = masterSiswa.find(item => isSameNisn(item.nisn, currentUser.nisn));
-      const defaultPin = String(currentUser.nisn).slice(-4);
-      const customPin = localStorage.getItem('custom_pin_siswa_' + currentUser.nisn);
-      const currentSavedPin = customPin || (s ? s.pin : null) || defaultPin;
+      const currentSavedPin = s ? getExpectedPinSiswa(s) : (localStorage.getItem('custom_pin_siswa_' + currentUser.nisn) || String(currentUser.nisn).slice(-4));
 
       if (oldPin !== currentSavedPin) {
         Swal.fire({
@@ -10636,6 +10655,7 @@ function renderBadgeStatusBk(statusBK) {
       localStorage.setItem('custom_pin_siswa_' + currentUser.nisn, newPin);
       currentUser.pin = newPin;
       if (s) s.pin = newPin;
+      if (typeof saveLocalCache === 'function') saveLocalCache();
 
       playBeepSuccess();
       Swal.fire({
@@ -10690,8 +10710,7 @@ function renderBadgeStatusBk(statusBK) {
         currentSavedPin = localStorage.getItem('custom_pin_admin') || appConfig.PIN_ADMIN || '123456';
       } else {
         const g = masterGuru.find(item => item.nip && item.nip.toLowerCase() === currentUser.nip.toLowerCase());
-        const customPin = localStorage.getItem('custom_pin_guru_' + currentUser.nip);
-        currentSavedPin = customPin || (g ? g.pin : null) || '1234';
+        currentSavedPin = g ? getExpectedPinGuru(g) : (localStorage.getItem('custom_pin_guru_' + currentUser.nip) || '1234');
       }
 
       if (oldPin !== currentSavedPin) {
@@ -10730,6 +10749,7 @@ function renderBadgeStatusBk(statusBK) {
         if (g) g.pin = newPin;
       }
       currentUser.pin = newPin;
+      if (typeof saveLocalCache === 'function') saveLocalCache();
 
       playBeepSuccess();
       Swal.fire({
