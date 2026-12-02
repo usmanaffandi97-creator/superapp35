@@ -75,6 +75,8 @@
   <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11.14.5/dist/sweetalert2.all.min.js"></script>
   <!-- Html5-Qrcode untuk Scan QR Kartu Pelajar (Pinned CDN jsDelivr) -->
   <script src="https://cdn.jsdelivr.net/npm/html5-qrcode@2.3.8/html5-qrcode.min.js"></script>
+  <!-- SheetJS XLSX Export (Pinned CDN jsDelivr) -->
+  <script src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js"></script>
   <script>
     // Inisialisasi Tema Light / Dark Mode Sebelum Render (Tanpa Flash)
     (function initAkademikaTheme() {
@@ -2663,6 +2665,10 @@
               <select id="filterRiwayatTopikMapel" onchange="renderRiwayatNilaiTopik()" class="modern-select px-3 py-1.5 text-xs font-bold cursor-pointer">
                 <option value="">Semua Mapel</option>
               </select>
+              <button type="button" onclick="bukaPilihanDownloadLegerNilai()" class="px-3.5 py-1.5 bg-emerald-600 hover:bg-emerald-700 text-white font-bold rounded-xl text-xs shadow-xs transition flex items-center gap-1.5 cursor-pointer">
+                <i data-lucide="download" class="w-3.5 h-3.5"></i>
+                <span>Download Leger Nilai</span>
+              </button>
             </div>
           </div>
 
@@ -9851,8 +9857,9 @@ function renderBadgeStatusBk(statusBK) {
       const filterTopik = document.getElementById('filterRiwayatTopikMapel');
       if (filterTopik && filterTopik.tagName === 'SELECT') {
         const prevF = filterTopik.value;
-        filterTopik.innerHTML = '<option value="SEMUA">Semua Mapel</option>' + list.map(m => `<option value="${escapeHtml(m)}">${escapeHtml(m)}</option>`).join('');
-        if (prevF && (prevF === 'SEMUA' || list.includes(prevF))) filterTopik.value = prevF;
+        filterTopik.innerHTML = '<option value="">Semua Mapel</option>' + list.map(m => `<option value="${escapeHtml(m)}">${escapeHtml(m)}</option>`).join('');
+        if (prevF && list.includes(prevF)) filterTopik.value = prevF;
+        else filterTopik.value = '';
       }
 
       const formGuruMapel = document.getElementById('formGuruMapel');
@@ -16800,7 +16807,7 @@ ATURAN KETAT:
 
       const filtered = allSessions.filter(s => {
         if (fKelas && s.kelas !== fKelas) return false;
-        if (fMapel && s.mapel !== fMapel) return false;
+        if (fMapel && fMapel !== 'SEMUA' && s.mapel !== fMapel) return false;
         return true;
       });
 
@@ -16887,6 +16894,183 @@ ATURAN KETAT:
       }).join('');
 
       safeCreateIcons();
+    }
+
+    function buildLegerNilaiTopikDataset() {
+      const fKelas = document.getElementById('filterRiwayatTopikKelas')?.value || '';
+      const fMapel = document.getElementById('filterRiwayatTopikMapel')?.value || '';
+      const allSessions = getDaftarSesiNilaiTopik();
+      const filtered = allSessions.filter(s => {
+        if (fKelas && s.kelas !== fKelas) return false;
+        if (fMapel && fMapel !== 'SEMUA' && s.mapel !== fMapel) return false;
+        return true;
+      });
+
+      if (filtered.length === 0) {
+        if (typeof Swal !== 'undefined') {
+          Swal.fire('Belum Ada Data Nilai', 'Tidak ada sesi penilaian topik yang cocok dengan filter kelas/mapel saat ini.', 'info');
+        }
+        return null;
+      }
+
+      const studentMap = new Map();
+      if (fKelas && Array.isArray(masterSiswa)) {
+        masterSiswa.filter(s => String(s.kelas || '').trim() === String(fKelas).trim()).forEach(s => {
+          const k = String(s.nisn || '').padStart(10, '0');
+          studentMap.set(k, { nisn: k, nama: s.nama || s.namaLengkap || '-', kelas: s.kelas || fKelas });
+        });
+      }
+      filtered.forEach(sess => {
+        (sess.items || []).forEach(it => {
+          const k = String(it.nisn || '').padStart(10, '0');
+          if (!k) return;
+          if (!studentMap.has(k)) {
+            const ms = Array.isArray(masterSiswa) ? masterSiswa.find(s => isSameNisn(s.nisn, k)) : null;
+            const resolvedNama = (ms && (ms.nama || ms.namaLengkap)) || it.nama || it.namaSiswa || ('Siswa ' + k);
+            const resolvedKelas = (ms && ms.kelas) || it.kelas || sess.kelas || '-';
+            studentMap.set(k, { nisn: k, nama: resolvedNama, kelas: resolvedKelas });
+          }
+        });
+      });
+
+      const students = Array.from(studentMap.values()).sort((a, b) => {
+        const cmpK = String(a.kelas).localeCompare(String(b.kelas));
+        return cmpK !== 0 ? cmpK : String(a.nama).localeCompare(String(b.nama));
+      });
+
+      const headers = ['No', 'NISN', 'Nama Siswa', 'Kelas']
+        .concat(filtered.map(s => `${s.mapel} - ${s.topik || s.jenisAsesmen}`))
+        .concat(['Rata-Rata']);
+
+      const rows = students.map((st, idx) => {
+        let sum = 0;
+        let cnt = 0;
+        const scores = filtered.map(sess => {
+          const found = (sess.items || []).find(it => isSameNisn(it.nisn, st.nisn));
+          if (!found) return '-';
+          const rawScore = (found.nilai !== undefined && found.nilai !== null && found.nilai !== '' && found.nilai !== '-') ? Number(found.nilai) : null;
+          const stHadir = String(found.statusKehadiran || 'HADIR').toUpperCase();
+          if (stHadir !== 'HADIR' || rawScore === null || isNaN(rawScore)) {
+            return stHadir !== 'HADIR' ? stHadir : '-';
+          }
+          sum += rawScore;
+          cnt++;
+          return rawScore;
+        });
+        const avg = cnt > 0 ? Number((sum / cnt).toFixed(1)) : '-';
+        return [idx + 1, st.nisn, st.nama, st.kelas].concat(scores).concat([avg]);
+      });
+
+      const suffixKelas = fKelas ? `_${fKelas}` : '_SemuaKelas';
+      const suffixMapel = fMapel ? `_${fMapel.replace(/\s+/g, '_')}` : '';
+      return {
+        headers: headers,
+        rows: rows,
+        fKelas: fKelas,
+        fMapel: fMapel,
+        filenameBase: `Leger_Nilai_Topik${suffixKelas}${suffixMapel}`
+      };
+    }
+
+    function bukaPilihanDownloadLegerNilai() {
+      const ds = buildLegerNilaiTopikDataset();
+      if (!ds) return;
+      Swal.fire({
+        title: 'Download Leger Nilai',
+        html: `
+          <p class="text-xs text-slate-600 mb-3">Pilih format file untuk mengunduh leger (${ds.rows.length} siswa):</p>
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-2">
+            <button type="button" onclick="Swal.close(); downloadLegerNilaiTopikXlsx();" class="px-3 py-2.5 bg-emerald-600 hover:bg-emerald-700 text-white font-bold rounded-xl text-xs cursor-pointer">Excel (.xlsx)</button>
+            <button type="button" onclick="Swal.close(); downloadLegerNilaiTopikPdf();" class="px-3 py-2.5 bg-rose-600 hover:bg-rose-700 text-white font-bold rounded-xl text-xs cursor-pointer">PDF / Cetak</button>
+            <button type="button" onclick="Swal.close(); downloadLegerNilaiTopikCsv();" class="px-3 py-2.5 bg-slate-700 hover:bg-slate-800 text-white font-bold rounded-xl text-xs cursor-pointer">CSV (.csv)</button>
+          </div>
+        `,
+        showConfirmButton: false,
+        showCancelButton: true,
+        cancelButtonText: 'Tutup'
+      });
+    }
+
+    function downloadLegerNilaiTopikCsv() {
+      const ds = buildLegerNilaiTopikDataset();
+      if (!ds) return;
+      const escCsv = val => `"${String(val === undefined || val === null ? '' : val).replace(/"/g, '""')}"`;
+      const lines = [ds.headers.map(escCsv).join(',')].concat(ds.rows.map(r => r.map(escCsv).join(',')));
+      const bom = new Uint8Array([0xEF, 0xBB, 0xBF]);
+      const blob = new Blob([bom, lines.join('\r\n')], { type: 'text/csv;charset=utf-8;' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = `${ds.filenameBase}.csv`;
+      a.click();
+      URL.revokeObjectURL(url);
+    }
+
+    function downloadLegerNilaiTopikXlsx() {
+      const ds = buildLegerNilaiTopikDataset();
+      if (!ds) return;
+      if (typeof XLSX !== 'undefined' && XLSX.utils && XLSX.writeFile) {
+        const aoa = [ds.headers].concat(ds.rows);
+        const ws = XLSX.utils.aoa_to_sheet(aoa);
+        const wb = XLSX.utils.book_new();
+        XLSX.utils.book_append_sheet(wb, ws, 'Leger Nilai');
+        XLSX.writeFile(wb, `${ds.filenameBase}.xlsx`);
+        return;
+      }
+      // Fallback Excel HTML jika CDN offline
+      const thHtml = ds.headers.map(h => `<th>${escapeHtml(h)}</th>`).join('');
+      const trHtml = ds.rows.map(r => `<tr>${r.map(c => `<td>${escapeHtml(c)}</td>`).join('')}</tr>`).join('');
+      const htmlDoc = `<html><head><meta charset="utf-8"></head><body><table border="1"><thead><tr>${thHtml}</tr></thead><tbody>${trHtml}</tbody></table></body></html>`;
+      const blob = new Blob([htmlDoc], { type: 'application/vnd.ms-excel' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = `${ds.filenameBase}.xls`;
+      a.click();
+      URL.revokeObjectURL(url);
+    }
+
+    function downloadLegerNilaiTopikPdf() {
+      const ds = buildLegerNilaiTopikDataset();
+      if (!ds) return;
+      const printArea = document.getElementById('printArea');
+      if (!printArea) return;
+      const namaSekolah = (typeof appConfig !== 'undefined' && appConfig.NAMA_SEKOLAH) ? appConfig.NAMA_SEKOLAH : 'Sekolah';
+      const instansi = (typeof appConfig !== 'undefined' && appConfig.INSTANSI_PEMBINA) ? appConfig.INSTANSI_PEMBINA : 'DINAS PENDIDIKAN';
+      const alamat = (typeof appConfig !== 'undefined' && appConfig.ALAMAT_SEKOLAH) ? appConfig.ALAMAT_SEKOLAH : '';
+      const namaKepsek = (typeof appConfig !== 'undefined' && appConfig.NAMA_KEPSEK) ? appConfig.NAMA_KEPSEK : 'Kepala Sekolah';
+      const nipKepsek = (typeof appConfig !== 'undefined' && appConfig.NIP_KEPSEK) ? appConfig.NIP_KEPSEK : '-';
+      const namaGuru = (typeof currentUser !== 'undefined' && currentUser && currentUser.nama) ? currentUser.nama : 'Guru Pengampu';
+      const nipGuru = (typeof currentUser !== 'undefined' && currentUser && currentUser.nip) ? currentUser.nip : '-';
+      const tglCetak = new Date().toLocaleDateString('id-ID', { day: 'numeric', month: 'long', year: 'numeric' });
+
+      const thHtml = ds.headers.map(h => `<th style="border:1px solid #334155;padding:5px 6px;background:#f1f5f9;font-size:9pt;">${escapeHtml(h)}</th>`).join('');
+      const trHtml = ds.rows.map(r => `<tr>${r.map((c, i) => `<td style="border:1px solid #334155;padding:4px 6px;font-size:9pt;text-align:${i === 2 ? 'left' : 'center'};">${escapeHtml(c)}</td>`).join('')}</tr>`).join('');
+
+      printArea.innerHTML = `
+        <div style="font-family:Arial,sans-serif;color:#0f172a;padding:12px;">
+          <div style="text-align:center;border-bottom:3px double #0f172a;padding-bottom:8px;margin-bottom:12px;">
+            <div style="font-size:10pt;font-weight:bold;text-transform:uppercase;">${escapeHtml(instansi)}</div>
+            <div style="font-size:14pt;font-weight:bold;text-transform:uppercase;">${escapeHtml(namaSekolah)}</div>
+            <div style="font-size:9pt;color:#475569;">${escapeHtml(alamat)}</div>
+          </div>
+          <div style="text-align:center;margin-bottom:10px;">
+            <div style="font-size:12pt;font-weight:bold;text-transform:uppercase;">LEGER NILAI TOPIK / ASESMEN</div>
+            <div style="font-size:9.5pt;">Kelas: <b>${escapeHtml(ds.fKelas || 'Semua Kelas')}</b> | Mapel: <b>${escapeHtml(ds.fMapel || 'Semua Mapel')}</b></div>
+          </div>
+          <table style="width:100%;border-collapse:collapse;margin-bottom:18px;">
+            <thead><tr>${thHtml}</tr></thead>
+            <tbody>${trHtml}</tbody>
+          </table>
+          <table style="width:100%;font-size:9.5pt;text-align:center;">
+            <tr>
+              <td style="width:50%;">Mengetahui,<br>Kepala Sekolah<br><br><br><br><b><u>${escapeHtml(namaKepsek)}</u></b><br>NIP. ${escapeHtml(nipKepsek)}</td>
+              <td style="width:50%;">Dicetak: ${escapeHtml(tglCetak)}<br>Guru Pengampu<br><br><br><br><b><u>${escapeHtml(namaGuru)}</u></b><br>NIP. ${escapeHtml(nipGuru)}</td>
+            </tr>
+          </table>
+        </div>
+      `;
+      window.print();
     }
 
     function muatNilaiTopikUntukDiedit(kelas, mapel, jenis) {
