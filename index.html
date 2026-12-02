@@ -888,7 +888,7 @@
     <section id="viewSiswa" class="hidden space-y-6 pb-28">
       
       <!-- Kartu Profil & Sambutan Siswa -->
-      <div class="bg-gradient-to-r from-blue-700 via-indigo-700 to-cyan-600 rounded-3xl p-6 text-white shadow-lg relative overflow-hidden">
+      <div id="heroBannerSiswa" class="bg-gradient-to-r from-blue-700 via-indigo-700 to-cyan-600 rounded-3xl p-6 text-white shadow-lg relative overflow-hidden">
         <div class="flex flex-col sm:flex-row flex-wrap items-start sm:items-center justify-between gap-4 relative z-10">
           <div class="flex items-center gap-4">
             <div class="w-14 h-14 rounded-2xl bg-white/20 backdrop-blur-md flex items-center justify-center text-2xl font-bold shadow-inner">
@@ -1515,7 +1515,7 @@
     <section id="viewGuru" class="hidden space-y-6 pb-28">
       
       <!-- Kartu Profil Guru & Role Switcher -->
-      <div class="bg-gradient-to-r from-indigo-800 via-blue-800 to-slate-900 rounded-3xl p-6 text-white shadow-lg">
+      <div id="heroBannerGuru" class="bg-gradient-to-r from-indigo-800 via-blue-800 to-slate-900 rounded-3xl p-6 text-white shadow-lg">
         <div class="flex flex-col sm:flex-row flex-wrap items-start sm:items-center justify-between gap-4">
           <div class="flex items-center gap-4">
             <div class="w-14 h-14 rounded-2xl bg-white/20 backdrop-blur-md flex items-center justify-center text-white">
@@ -1805,7 +1805,9 @@
           <div id="containerPresensiKbmTopikGarisBesar" class="p-4 bg-gradient-to-r from-slate-50 to-indigo-50/40 rounded-2xl border border-slate-200 grid grid-cols-1 sm:grid-cols-3 gap-3">
             <div>
               <label class="block text-[11px] font-bold text-slate-700 uppercase mb-1">Mata Pelajaran</label>
-              <input type="text" id="guruPresensiKbmMapel" placeholder="Contoh: Matematika" class="w-full px-3 py-2 bg-white border border-slate-200 rounded-xl text-xs font-bold text-slate-800 focus:outline-none focus:border-indigo-500">
+              <select id="guruPresensiKbmMapel" class="modern-select w-full px-3 py-2 text-xs font-bold text-slate-800 cursor-pointer">
+                <option value="Matematika">Matematika</option>
+              </select>
             </div>
             <div>
               <label class="block text-[11px] font-bold text-slate-700 uppercase mb-1">Topik / Materi Pembelajaran <span class="text-rose-500 font-extrabold">* (Wajib Diisi)</span></label>
@@ -4003,7 +4005,7 @@
     <!-- VIEW 4: PANEL ADMINISTRATOR SEKOLAH -->
     <!-- ========================================================================= -->
     <section id="viewAdmin" class="hidden space-y-6 pb-28">
-      <div class="bg-gradient-to-r from-slate-900 via-blue-950 to-slate-900 rounded-3xl p-5 sm:p-6 text-white shadow-xl flex flex-col sm:flex-row flex-wrap sm:items-center justify-between gap-4">
+      <div id="heroBannerAdmin" class="bg-gradient-to-r from-slate-900 via-blue-950 to-slate-900 rounded-3xl p-5 sm:p-6 text-white shadow-xl flex flex-col sm:flex-row flex-wrap sm:items-center justify-between gap-4">
         <div>
           <span class="px-2.5 py-0.5 bg-amber-400 text-slate-950 rounded text-[10px] font-black tracking-wider uppercase">Super Administrator</span>
           <h2 class="text-xl sm:text-2xl font-black mt-1">Panel Kendali Master Sekolah</h2>
@@ -4868,6 +4870,10 @@
               <div>
                 <label class="block text-xs font-bold text-slate-700 uppercase mb-1">Daftar Pilihan Tugas Khusus Pembinaan Edukatif (1 Tugas per Baris)</label>
                 <textarea id="cfgDaftarTugasKhusus" rows="3" placeholder="Membersihkan Musholla Sekolah&#10;Merangkum Buku Perpustakaan (Min. 2 Lembar)&#10;Menghafal Pembukaan UUD 1945 & Pancasila&#10;Piket Merawat Taman Sekolah 30 Menit&#10;Menyusun Surat Komitmen Diri" class="w-full px-3 py-2 bg-white border border-slate-200 rounded-xl text-xs font-medium text-slate-800 focus:outline-none"></textarea>
+              </div>
+              <div>
+                <label class="block text-xs font-bold text-slate-700 uppercase mb-1">Daftar Mata Pelajaran Sekolah (1 Mapel per Baris)</label>
+                <textarea id="cfgDaftarMapel" rows="3" placeholder="Matematika&#10;IPA&#10;Bahasa Indonesia&#10;Bahasa Inggris&#10;Pendidikan Agama&#10;PPKn&#10;IPS&#10;PJOK&#10;Seni Budaya&#10;Informatika" class="w-full px-3 py-2 bg-white border border-slate-200 rounded-xl text-xs font-medium text-slate-800 focus:outline-none"></textarea>
               </div>
             </div>
 
@@ -5739,7 +5745,7 @@
   <main id="viewKepsek" class="hidden w-full max-w-7xl mx-auto px-2.5 sm:px-4 lg:px-8 py-4 sm:py-6 space-y-4 sm:space-y-6 pb-28 min-w-0 overflow-x-hidden">
 
     <!-- Hero Card Pimpinan Eksekutif (Mobile-Progressive) -->
-    <div class="bg-gradient-to-r from-emerald-800 via-teal-900 to-slate-950 rounded-2xl sm:rounded-3xl p-4 sm:p-6 lg:p-8 text-white shadow-xl relative overflow-hidden border border-emerald-700/40">
+    <div id="heroBannerKepsek" class="bg-gradient-to-r from-emerald-800 via-teal-900 to-slate-950 rounded-2xl sm:rounded-3xl p-4 sm:p-6 lg:p-8 text-white shadow-xl relative overflow-hidden border border-emerald-700/40">
       <div class="absolute -right-16 -top-16 w-64 h-64 bg-emerald-500/10 rounded-full blur-3xl pointer-events-none"></div>
       <div class="absolute right-20 -bottom-20 w-52 h-52 bg-amber-400/10 rounded-full blur-3xl pointer-events-none"></div>
 
@@ -6443,34 +6449,34 @@
 
         <div>
           <label class="block text-xs font-bold text-slate-700 uppercase mb-1.5">Target Penerima (Sasaran Pengumuman)</label>
-          <div class="grid grid-cols-2 gap-2 text-xs font-semibold text-slate-700 bg-slate-50 p-3 rounded-2xl border border-slate-200">
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 text-xs font-semibold text-slate-700 bg-slate-50 p-3 rounded-2xl border border-slate-200">
             <label class="flex items-center gap-2 cursor-pointer">
-              <input type="checkbox" id="cbTarget_SEMUA" value="SEMUA" onchange="toggleCheckboxSemuaTarget(this)" class="rounded text-blue-600">
-              <span> Semua Warga Sekolah</span>
+              <input type="checkbox" id="cbTarget_SEMUA" value="SEMUA" onchange="toggleCheckboxSemuaTarget(this)" class="rounded text-blue-600 flex-shrink-0">
+              <span>Semua Warga Sekolah</span>
             </label>
             <label class="flex items-center gap-2 cursor-pointer">
-              <input type="checkbox" name="targetAudienceItem" value="GURU" class="target-aud-cb rounded text-blue-600">
+              <input type="checkbox" name="targetAudienceItem" value="GURU" class="target-aud-cb rounded text-blue-600 flex-shrink-0">
               <span>Guru Mata Pelajaran</span>
             </label>
             <label class="flex items-center gap-2 cursor-pointer">
-              <input type="checkbox" name="targetAudienceItem" value="WALIKELAS" class="target-aud-cb rounded text-blue-600">
-              <span> Wali Kelas</span>
+              <input type="checkbox" name="targetAudienceItem" value="WALIKELAS" class="target-aud-cb rounded text-blue-600 flex-shrink-0">
+              <span>Wali Kelas</span>
             </label>
             <label class="flex items-center gap-2 cursor-pointer">
-                <option value="GURU_WALI">Wali Kelas (Mentor Karakter)</option>
+              <input type="checkbox" name="targetAudienceItem" value="GURU_WALI" class="target-aud-cb rounded text-blue-600 flex-shrink-0">
               <span>Guru Wali (Pembina 7K)</span>
             </label>
             <label class="flex items-center gap-2 cursor-pointer">
-              <input type="checkbox" name="targetAudienceItem" value="PELATIH" class="target-aud-cb rounded text-blue-600">
+              <input type="checkbox" name="targetAudienceItem" value="PELATIH" class="target-aud-cb rounded text-blue-600 flex-shrink-0">
               <span>Pelatih Ekstrakurikuler</span>
             </label>
             <label class="flex items-center gap-2 cursor-pointer">
-              <input type="checkbox" name="targetAudienceItem" value="KARYAWAN" class="target-aud-cb rounded text-blue-600">
-              <span>Karyawan & Staff TU</span>
+              <input type="checkbox" name="targetAudienceItem" value="KARYAWAN" class="target-aud-cb rounded text-blue-600 flex-shrink-0">
+              <span>Karyawan &amp; Staff TU</span>
             </label>
-            <label class="flex items-center gap-2 cursor-pointer col-span-2">
-              <input type="checkbox" name="targetAudienceItem" value="SISWA" class="target-aud-cb rounded text-blue-600">
-              <span>Peserta Didik & Orang Tua Murid</span>
+            <label class="flex items-center gap-2 cursor-pointer sm:col-span-2">
+              <input type="checkbox" name="targetAudienceItem" value="SISWA" class="target-aud-cb rounded text-blue-600 flex-shrink-0">
+              <span>Peserta Didik &amp; Orang Tua Murid</span>
             </label>
           </div>
         </div>
@@ -8584,6 +8590,7 @@ function renderBadgeStatusBk(statusBK) {
       window.addEventListener('appinstalled', () => {
         console.log('[PWA] Super App berhasil terpasang di HP!');
         deferredInstallPrompt = null;
+        try { localStorage.setItem('SUPERAPP_PWA_INSTALLED', '1'); } catch (e) {}
         const landingBanner = document.getElementById('landingPwaInstallCard');
         if (landingBanner) landingBanner.classList.add('hidden');
         const mobBanner = document.getElementById('pwaInstallBannerMobile');
@@ -8592,11 +8599,58 @@ function renderBadgeStatusBk(statusBK) {
         if (btnHeader) btnHeader.classList.add('hidden');
         Swal.fire({
           icon: 'success',
-          title: ' Berhasil Terpasang!',
-          text: 'Ikon Super App Sekolah kini sudah ada di Layar Utama HP Anda. Silakan buka kapan saja seperti aplikasi Android biasa!',
+          title: 'Berhasil Terpasang!',
+          text: 'Aplikasi sudah ada di Layar Utama HP Anda. Aktifkan notifikasi agar pengingat KBM & pengumuman sekolah masuk ke bilah status HP.',
+          showCancelButton: true,
+          confirmButtonText: 'Aktifkan Notifikasi HP',
+          cancelButtonText: 'Nanti Saja',
           confirmButtonColor: '#1d4ed8'
+        }).then((res) => {
+          if (res && res.isConfirmed && typeof requestNotificationPermissionAndroid === 'function') {
+            requestNotificationPermissionAndroid();
+          }
         });
       });
+    }
+
+    function isPwaInstalledStandalone() {
+      try {
+        return Boolean(
+          (window.matchMedia && window.matchMedia('(display-mode: standalone)').matches) ||
+          window.navigator.standalone === true ||
+          localStorage.getItem('SUPERAPP_PWA_INSTALLED') === '1'
+        );
+      } catch (e) {
+        return false;
+      }
+    }
+
+    function maybePromptNotifAfterPwaInstall() {
+      try {
+        const isStandaloneNow = (window.matchMedia && window.matchMedia('(display-mode: standalone)').matches) || window.navigator.standalone === true;
+        if (!isStandaloneNow) return;
+        localStorage.setItem('SUPERAPP_PWA_INSTALLED', '1');
+        if (!('Notification' in window) || Notification.permission !== 'default') return;
+        if (localStorage.getItem('SUPERAPP_NOTIF_PROMPTED_STANDALONE') === '1') return;
+        localStorage.setItem('SUPERAPP_NOTIF_PROMPTED_STANDALONE', '1');
+        setTimeout(() => {
+          if (typeof Swal !== 'undefined') {
+            Swal.fire({
+              icon: 'info',
+              title: 'Aktifkan Notifikasi Aplikasi?',
+              text: 'Aplikasi sudah terinstal di HP. Aktifkan notifikasi agar pengumuman sekolah dan pengingat KBM muncul di perangkat Anda.',
+              showCancelButton: true,
+              confirmButtonText: 'Aktifkan Sekarang',
+              cancelButtonText: 'Nanti',
+              confirmButtonColor: '#4f46e5'
+            }).then((r) => {
+              if (r && r.isConfirmed && typeof requestNotificationPermissionAndroid === 'function') {
+                requestNotificationPermissionAndroid();
+              }
+            });
+          }
+        }, 1200);
+      } catch (e) {}
     }
 
     async function triggerPwaInstall() {
@@ -8704,6 +8758,8 @@ function renderBadgeStatusBk(statusBK) {
       initServiceWorker();
       initPwaInstall();
       loadInitialData();
+      if (typeof restoreUserSession === 'function') restoreUserSession();
+      if (typeof maybePromptNotifAfterPwaInstall === 'function') maybePromptNotifAfterPwaInstall();
       startCountdownTimer();
 
       // Flag perlindungan form & counter toleransi koneksi
@@ -9247,6 +9303,7 @@ function renderBadgeStatusBk(statusBK) {
         if (mobKoordSync) { if (isKoordNow) mobKoordSync.classList.remove('hidden'); else mobKoordSync.classList.add('hidden'); }
 
         if (typeof updateAksesMenuWalas === 'function') updateAksesMenuWalas();
+      if (typeof populateAllMapelDropdowns === 'function') populateAllMapelDropdowns();
         if (typeof renderWidgetKhususGuruBeranda === 'function') renderWidgetKhususGuruBeranda();
       }
 
@@ -9763,6 +9820,52 @@ function renderBadgeStatusBk(statusBK) {
         });
       }
     }
+    function getDaftarMapelAktif() {
+      const defaultMapels = [
+        'Matematika', 'IPA', 'Bahasa Indonesia', 'Bahasa Inggris',
+        'Pendidikan Agama', 'PPKn', 'IPS', 'PJOK', 'Seni Budaya',
+        'Informatika', 'Bimbingan Konseling'
+      ];
+      if (typeof appConfig !== 'undefined' && appConfig && Array.isArray(appConfig.DAFTAR_MAPEL) && appConfig.DAFTAR_MAPEL.length > 0) {
+        return appConfig.DAFTAR_MAPEL.map(m => String(m || '').trim()).filter(Boolean);
+      }
+      return defaultMapels;
+    }
+
+    function populateAllMapelDropdowns() {
+      const list = getDaftarMapelAktif();
+      const ids = ['guruPresensiKbmMapel', 'inputNilaiMapel', 'penilaianTopikMapel'];
+      ids.forEach(id => {
+        const sel = document.getElementById(id);
+        if (!sel || sel.tagName !== 'SELECT') return;
+        const prev = sel.value;
+        const curUserMapel = (typeof currentUser !== 'undefined' && currentUser && currentUser.mapel && currentUser.mapel !== 'Guru Pengajar') ? String(currentUser.mapel).trim() : '';
+        const merged = list.slice();
+        if (prev && !merged.includes(prev)) merged.unshift(prev);
+        if (curUserMapel && !merged.includes(curUserMapel)) merged.unshift(curUserMapel);
+        sel.innerHTML = merged.map(m => `<option value="${escapeHtml(m)}">${escapeHtml(m)}</option>`).join('');
+        if (prev && merged.includes(prev)) sel.value = prev;
+        else if (curUserMapel && merged.includes(curUserMapel)) sel.value = curUserMapel;
+      });
+
+      const filterTopik = document.getElementById('filterRiwayatTopikMapel');
+      if (filterTopik && filterTopik.tagName === 'SELECT') {
+        const prevF = filterTopik.value;
+        filterTopik.innerHTML = '<option value="SEMUA">Semua Mapel</option>' + list.map(m => `<option value="${escapeHtml(m)}">${escapeHtml(m)}</option>`).join('');
+        if (prevF && (prevF === 'SEMUA' || list.includes(prevF))) filterTopik.value = prevF;
+      }
+
+      const formGuruMapel = document.getElementById('formGuruMapel');
+      if (formGuruMapel && formGuruMapel.tagName === 'SELECT') {
+        const prevG = formGuruMapel.value;
+        formGuruMapel.innerHTML = '<option value="">-- Pilih Mata Pelajaran --</option>' +
+          list.map(m => `<option value="${escapeHtml(m)}">${escapeHtml(m)}</option>`).join('') +
+          '<option value="Ekstrakurikuler">Ekstrakurikuler (Pelatih)</option>' +
+          '<option value="__LAINNYA__">Lainnya (Ketik Manual)</option>';
+        if (prevG) formGuruMapel.value = prevG;
+      }
+    }
+
     function applyConfigToUi() {
       pastikanAkunKepsekAda();
       // Teks identitas tampilan depan (navSchoolName, landingSchoolTitle, landingInstansi, landingAlamat)
@@ -9849,12 +9952,17 @@ function renderBadgeStatusBk(statusBK) {
             : defaultTasks;
           document.getElementById('cfgDaftarTugasKhusus').value = taskList.join('\n');
         }
+        if (document.getElementById('cfgDaftarMapel')) {
+          const mapelList = getDaftarMapelAktif();
+          document.getElementById('cfgDaftarMapel').value = mapelList.join('\n');
+        }
         if (document.getElementById('cfgGeminiApiKey')) {
           document.getElementById('cfgGeminiApiKey').value = appConfig.GEMINI_API_KEY || localStorage.getItem('SUPERAPP_GEMINI_API_KEY') || "";
         }
         document.getElementById('inputBackendUrlConfig').value = BACKEND_URL || "";
       }
 
+      if (typeof populateAllMapelDropdowns === 'function') populateAllMapelDropdowns();
       applyRefleksiVisibility();
       renderAdminRefleksiGuruTable();
       updateSemuaReminderMingguKe();
@@ -9957,11 +10065,64 @@ function renderBadgeStatusBk(statusBK) {
       window.scrollTo({ top: 0, behavior: 'smooth' });
       safeCreateIcons();
       if (typeof updateNewsTicker === "function") updateNewsTicker();
+      if (viewId && viewId !== 'viewLanding') {
+        try {
+          const sessUser = currentUser || (viewId === 'viewAdmin' ? { role: 'ADMIN', nama: 'Administrator', nip: 'ADMIN' } : null);
+          if (sessUser) {
+            localStorage.setItem('SUPERAPP_ACTIVE_SESSION', JSON.stringify({
+              user: sessUser,
+              viewId: viewId,
+              savedAt: Date.now()
+            }));
+          }
+        } catch (e) {}
+      }
+    }
+
+    function restoreUserSession() {
+      try {
+        const raw = localStorage.getItem('SUPERAPP_ACTIVE_SESSION');
+        if (!raw) return false;
+        const sess = JSON.parse(raw);
+        if (!sess || !sess.user || !sess.viewId || sess.viewId === 'viewLanding') return false;
+        currentUser = sess.user;
+        if (sess.viewId === 'viewSiswa' && currentUser.role === 'SISWA') {
+          if (typeof setupSiswaUi === 'function') setupSiswaUi();
+          showView('viewSiswa');
+          if (typeof switchTabSiswa === 'function') switchTabSiswa('beranda');
+          return true;
+        }
+        if (sess.viewId === 'viewGuru') {
+          if (typeof setupGuruUi === 'function') setupGuruUi();
+          showView('viewGuru');
+          if (typeof updateGuruTabVisibility === 'function') updateGuruTabVisibility();
+          return true;
+        }
+        if (sess.viewId === 'viewKepsek') {
+          if (typeof setupKepsekUi === 'function') setupKepsekUi();
+          showView('viewKepsek');
+          return true;
+        }
+        if (sess.viewId === 'viewAdmin') {
+          const prof = document.getElementById('userProfileArea');
+          if (prof) { prof.classList.remove('hidden'); prof.classList.add('flex'); }
+          if (document.getElementById('userName')) document.getElementById('userName').innerText = currentUser.nama || 'Administrator';
+          if (document.getElementById('userRoleBadge')) document.getElementById('userRoleBadge').innerText = 'Super Admin';
+          if (document.getElementById('btnAdminAccess')) document.getElementById('btnAdminAccess').classList.add('hidden');
+          showView('viewAdmin');
+          if (typeof switchTabAdmin === 'function') switchTabAdmin('manajemenUser');
+          return true;
+        }
+      } catch (e) {
+        console.warn('Gagal memulihkan sesi login:', e);
+      }
+      return false;
     }
 
     function logoutSession() {
       if (typeof stopNfcTibumScan === 'function') stopNfcTibumScan();
       currentUser = null;
+      try { localStorage.removeItem('SUPERAPP_ACTIVE_SESSION'); } catch (e) {}
       document.getElementById('userProfileArea').classList.add('hidden'); document.getElementById('userProfileArea').classList.remove('flex');
       document.getElementById('btnAdminAccess').classList.remove('hidden');
       
@@ -10846,6 +11007,12 @@ function renderBadgeStatusBk(statusBK) {
         });
         switchTabSiswa('beranda');
         return;
+      }
+
+      const heroSiswa = document.getElementById('heroBannerSiswa');
+      if (heroSiswa) {
+        if (tabName === 'beranda') heroSiswa.classList.remove('hidden');
+        else heroSiswa.classList.add('hidden');
       }
 
       document.querySelectorAll('.tab-siswa-btn').forEach(btn => {
@@ -12363,6 +12530,7 @@ function renderBadgeStatusBk(statusBK) {
       if (typeof loadValidasi7Kebiasaan === 'function') loadValidasi7Kebiasaan();
       if (typeof applyRefleksiVisibility === 'function') applyRefleksiVisibility();
       if (typeof updateAksesMenuWalas === 'function') updateAksesMenuWalas();
+      if (typeof populateAllMapelDropdowns === 'function') populateAllMapelDropdowns();
       if (typeof renderWidgetKhususGuruBeranda === 'function') renderWidgetKhususGuruBeranda();
 
       // Masuk ke tab default: Pelatih masuk ke absenEkskul, Guru & Guru BK masuk ke Beranda!
@@ -12756,6 +12924,12 @@ function renderBadgeStatusBk(statusBK) {
         tabName = 'beranda';
       }
 
+      const heroGuru = document.getElementById('heroBannerGuru');
+      if (heroGuru) {
+        if (tabName === 'beranda') heroGuru.classList.remove('hidden');
+        else heroGuru.classList.add('hidden');
+      }
+
       // 1. Reset class semua tombol tab desktop
       document.querySelectorAll('.tab-guru-btn').forEach(btn => {
         btn.classList.remove('bg-indigo-700', 'bg-emerald-700', 'bg-rose-700', 'text-white', 'border-indigo-700', 'border-emerald-700', 'border-rose-700', 'shadow-xs');
@@ -12810,6 +12984,7 @@ function renderBadgeStatusBk(statusBK) {
         if (typeof renderBannerPeringatanAlpaGuru === 'function') renderBannerPeringatanAlpaGuru();
         if (typeof renderPengumumanGuru === 'function') renderPengumumanGuru();
         if (typeof updateAksesMenuWalas === 'function') updateAksesMenuWalas();
+      if (typeof populateAllMapelDropdowns === 'function') populateAllMapelDropdowns();
         if (typeof renderWidgetKhususGuruBeranda === 'function') renderWidgetKhususGuruBeranda();
       } else if (tabName === 'koordinatorEkskul') {
         if (!isCurrentUserKoordinatorEkskul()) {
@@ -18134,6 +18309,11 @@ ATURAN KETAT:
     }
 
     function switchTabAdmin(tabName) {
+      const heroAdmin = document.getElementById('heroBannerAdmin');
+      if (heroAdmin) {
+        if (tabName === 'manajemenUser') heroAdmin.classList.remove('hidden');
+        else heroAdmin.classList.add('hidden');
+      }
       document.querySelectorAll('.tab-admin-btn').forEach(btn => {
         btn.classList.remove('bg-blue-700', 'text-white');
         btn.classList.add('bg-white', 'text-slate-600');
@@ -18487,6 +18667,12 @@ ATURAN KETAT:
         appConfig.DAFTAR_TUGAS_KHUSUS = document.getElementById('cfgDaftarTugasKhusus').value
           .split('\n')
           .map(t => t.trim())
+          .filter(Boolean);
+      }
+      if (document.getElementById('cfgDaftarMapel')) {
+        appConfig.DAFTAR_MAPEL = document.getElementById('cfgDaftarMapel').value
+          .split('\n')
+          .map(m => m.trim())
           .filter(Boolean);
       }
       if (document.getElementById('cfgGeminiApiKey')) {
@@ -24203,6 +24389,12 @@ ATURAN KETAT:
       if (tabName === "supervisiKbm") tabName = "ringkasan";
       currentTabKepsek = tabName;
 
+      const heroKepsek = document.getElementById('heroBannerKepsek');
+      if (heroKepsek) {
+        if (tabName === 'ringkasan') heroKepsek.classList.remove('hidden');
+        else heroKepsek.classList.add('hidden');
+      }
+
       // Desktop Button Styling
       document.querySelectorAll('.tab-kepsek-btn').forEach(btn => {
         btn.classList.remove('bg-emerald-800', 'text-white');
@@ -25518,10 +25710,13 @@ ATURAN KETAT:
         if ("Notification" in window && Notification.permission === "granted") {
           try {
             if ("serviceWorker" in navigator) {
-              // Safety timeout 1000ms agar tidak hang jika SW belum claim/ready
+              // Safety timeout 3000ms + fallback getRegistration agar handal di HP PWA
               const swReadyPromise = navigator.serviceWorker.ready;
-              const timeoutPromise = new Promise(resolve => setTimeout(() => resolve(null), 1000));
-              const reg = await Promise.race([swReadyPromise, timeoutPromise]);
+              const timeoutPromise = new Promise(resolve => setTimeout(() => resolve(null), 3000));
+              let reg = await Promise.race([swReadyPromise, timeoutPromise]);
+              if (!reg && typeof navigator.serviceWorker.getRegistration === 'function') {
+                reg = await navigator.serviceWorker.getRegistration().catch(() => null);
+              }
               if (reg && typeof reg.showNotification === 'function') {
                 await reg.showNotification("Super App Sekolah Terpadu", {
                   body: "Halo! Pengingat KBM & Warta Sekolah aktif di perangkat Anda.",
